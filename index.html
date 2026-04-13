@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategic Investment Deal Structures — AI & Hardware</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafaf8;color:#1a1a18;padding:2rem;line-height:1.5}
+  h1{font-size:1.4rem;font-weight:600;margin-bottom:0.2rem}
+  .subtitle{font-size:0.78rem;color:#888;margin-bottom:1.5rem}
+
+  /* Legend */
+  .legend{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.75rem;padding:0.75rem 1rem;background:#fff;border:0.5px solid #e0dfd8;border-radius:8px}
+  .leg-item{display:flex;align-items:center;gap:0.4rem;font-size:0.72rem;color:#555}
+  .dot{font-size:0.9rem}
+
+  /* Category tabs */
+  .tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:1px solid #e0dfd8}
+  .tab{padding:0.55rem 1.25rem;font-size:0.78rem;cursor:pointer;color:#888;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;font-weight:500}
+  .tab.active{color:#1a1a18;border-bottom-color:#1a1a18}
+  .tab:hover:not(.active){color:#555}
+
+  /* Category panel */
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* Deal block */
+  .deal-block{margin-bottom:1.5rem;background:#fff;border:0.5px solid #e0dfd8;border-radius:8px;overflow:hidden}
+  .deal-header{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;cursor:pointer;user-select:none;transition:background 0.1s}
+  .deal-header:hover{background:#f8f7f3}
+  .deal-title{font-size:0.88rem;font-weight:600;color:#1a1a18}
+  .deal-meta{font-size:0.7rem;color:#999;margin-top:1px}
+  .toggle-arrow{font-size:0.7rem;color:#bbb;transition:transform 0.15s}
+  .toggle-arrow.open{transform:rotate(90deg)}
+  .deal-body{display:none;padding:0;border-top:0.5px solid #f0efe8}
+  .deal-body.open{display:block}
+
+  /* Table */
+  .deal-table{width:100%;border-collapse:collapse}
+  .deal-table th{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.07em;color:#aaa;font-weight:500;padding:0.55rem 1rem;text-align:left;background:#fafaf8;border-bottom:0.5px solid #f0efe8}
+  .deal-table td{font-size:0.78rem;padding:0.7rem 1rem;vertical-align:top;border-bottom:0.5px solid #f8f7f3;color:#333}
+  .deal-table tr:last-child td{border-bottom:none}
+  .deal-table tr:hover td{background:#faf9f5}
+  td.label{color:#888;font-size:0.72rem;font-weight:500;white-space:nowrap;width:140px}
+
+  /* Badges */
+  .badge{display:inline-block;font-size:0.65rem;font-weight:600;padding:2px 7px;border-radius:3px;white-space:nowrap}
+  .b-multi{background:#E6F1FB;color:#0C447C}
+  .b-bilateral{background:#FAEEDA;color:#633806}
+  .b-equity-spend{background:#EAF3DE;color:#27500A}
+
+  /* Circular return highlight */
+  .circular{font-size:0.72rem;color:#555;line-height:1.5}
+  .circular strong{color:#1a1a18;font-weight:600}
+
+  /* Hardware note */
+  .hw-note{font-size:0.72rem;color:#888;background:#f8f7f3;padding:0.5rem 1rem;border-top:0.5px solid #f0efe8;font-style:italic}
+
+  /* Section label */
+  .section-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#bbb;font-weight:600;margin:0 0 0.6rem 0}
+
+  @media(max-width:640px){
+    body{padding:1rem}
+    .legend{gap:0.75rem}
+    td.label{width:100px}
+  }
+</style>
+</head>
+<body>
+
+<h1>Strategic Investment Deal Structures</h1>
+<p class="subtitle">AI Software / Cloud · Physical AI & Hardware · Compiled from public sources and PitchBook · Research by Kaylee Kim, HBS</p>
+
+<div class="legend">
+  <div class="leg-item"><span class="dot">🔵</span> <strong>Multi-party</strong> — syndicated round, multiple co-investors</div>
+  <div class="leg-item"><span class="dot">🟡</span> <strong>Bilateral strategic</strong> — direct deal, no co-investors</div>
+  <div class="leg-item"><span class="dot">🟠</span> <strong>Equity-for-spend</strong> — equity issued as consideration for a purchase commitment</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('cloud')">☁️ Cloud / AI Software</div>
+  <div class="tab" onclick="switchTab('hardware')">🤖 Physical AI & Hardware</div>
+</div>
+
+<!-- CLOUD / AI SOFTWARE PANEL -->
+<div class="panel active" id="panel-cloud">
+
+  <!-- Microsoft ↔ OpenAI -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">Microsoft ↔ OpenAI</div>
+        <div class="deal-meta">2023–2024 · 2 tranches · Cloud commitment + API exclusivity</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Multiyear strategic commitment</td>
+            <td>Jan 2023</td>
+            <td>~$10B</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Microsoft sole investor in this tranche</td>
+            <td class="circular"><strong>OpenAI commits $250B in Azure cloud services</strong> (per 2025 renegotiation)</td>
+          </tr>
+          <tr>
+            <td>Series E ($6.6B round)</td>
+            <td>Oct 2024</td>
+            <td>$750M</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>Thrive Capital (lead), NVIDIA, Fidelity, MGX, Tiger Global, Khosla, others</td>
+            <td class="circular">Same Azure commitment; <strong>OpenAI API exclusive to Azure</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- NVIDIA ↔ OpenAI -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">NVIDIA ↔ OpenAI</div>
+        <div class="deal-meta">2024–2025 · 2 tranches · GPU fleet dependency + $100B infrastructure commitment</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Series E ($6.6B round)</td>
+            <td>Oct 2024</td>
+            <td>Est. ~$100M+</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>Thrive Capital (lead), Microsoft, Fidelity, MGX, Tiger Global, others</td>
+            <td class="circular"><strong>OpenAI's entire compute fleet runs on NVIDIA GPUs</strong> — training and inference fully NVIDIA-dependent</td>
+          </tr>
+          <tr>
+            <td>Strategic AI infrastructure investment</td>
+            <td>Sep 2025</td>
+            <td>Up to $100B</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None confirmed</td>
+            <td class="circular"><strong>OpenAI commits to deploy millions of NVIDIA GPUs</strong> across a new 10GW data center buildout</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SoftBank ↔ OpenAI -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">SoftBank ↔ OpenAI</div>
+        <div class="deal-meta">Mar–Dec 2025 · Series F ($41B total) · Stargate JV anchor</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Series F — SoftBank-led ($41B total)</td>
+            <td>Mar–Dec 2025</td>
+            <td>$30B direct (SVF2) + $11B syndicated = $41B</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>Coatue, Altimeter, Thrive, Microsoft, a16z, D.E. Shaw, MGX, TPG, T. Rowe Price, Blackstone, Fidelity, Sequoia, others</td>
+            <td class="circular">OpenAI, Oracle, and SoftBank are partners on the Stargate Project; <strong>OpenAI pays $300B to Oracle</strong> (SoftBank's Stargate partner)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OpenAI ↔ CoreWeave -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">OpenAI ↔ CoreWeave</div>
+        <div class="deal-meta">Mar 2025 · Equity-for-compute at IPO · $22.4B total contract</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Equity-for-compute (IPO placement)</td>
+            <td>Mar 2025</td>
+            <td>$350M CoreWeave stock received at IPO</td>
+            <td><span class="badge b-equity-spend">🟠 Equity-for-spend</span></td>
+            <td>Not a fundraising round — CoreWeave issued stock to OpenAI as part of its compute deal</td>
+            <td class="circular"><strong>Total OpenAI–CoreWeave contract value: ~$22.4B</strong> ($11.9B Mar 2025 + $4B May 2025 + $6.5B Sep 2025)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- NVIDIA ↔ CoreWeave -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">NVIDIA ↔ CoreWeave</div>
+        <div class="deal-meta">2023–2024 · ~6–7% pre-IPO stake · $6.3B unsold capacity agreement</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Strategic equity stake (pre-IPO rounds)</td>
+            <td>2023–2024</td>
+            <td>~6–7% equity stake</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>Magnetar Capital, Coatue, others participated in same rounds</td>
+            <td class="circular"><strong>NVIDIA agreed to pay up to $6.3B for CoreWeave's unsold cloud capacity through 2032</strong>; CoreWeave's entire GPU fleet is NVIDIA hardware</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AMD ↔ OpenAI -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">AMD ↔ OpenAI</div>
+        <div class="deal-meta">Oct 2025 · Equity warrant for GPU deployment · ~$90B purchase commitment</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Equity warrant for GPU deployment</td>
+            <td>Oct 2025</td>
+            <td>Warrant for up to ~160M AMD shares (~10% equity, vesting in milestones)</td>
+            <td><span class="badge b-equity-spend">🟠 Equity-for-spend</span></td>
+            <td>Bilateral — no co-investors</td>
+            <td class="circular"><strong>OpenAI commits to deploy 6GW of AMD Instinct GPUs (~$90B in purchases)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SoftBank ↔ NVIDIA / Oracle -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">SoftBank ↔ NVIDIA / Oracle</div>
+        <div class="deal-meta">2023–2025 · Bilateral stakes · Stargate infrastructure web</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>NVIDIA stake</td>
+            <td>2023–2025</td>
+            <td>~$3–5.8B (fully liquidated to fund the OpenAI investment)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>Open market — none</td>
+            <td class="circular"><strong>NVIDIA chips power Stargate</strong>; SoftBank sold stake to fund $30B OpenAI commitment</td>
+          </tr>
+          <tr>
+            <td>Oracle equity purchase</td>
+            <td>Early 2025</td>
+            <td>~$170M Oracle shares</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>Open market — none</td>
+            <td class="circular">Oracle is Stargate JV partner; <strong>OpenAI commits $300B to Oracle cloud</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OpenAI Feb–Mar 2026 Mega-Round -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">OpenAI Feb–Mar 2026 Mega-Round</div>
+        <div class="deal-meta">$122B · Largest private funding round in history · Multi-party with bilateral commercial anchors</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Largest private funding round in history</td>
+            <td>Feb–Mar 2026</td>
+            <td>$122B total; anchored by Amazon, NVIDIA, and SoftBank, with continued participation from Microsoft</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>a16z, D.E. Shaw, MGX, TPG, T. Rowe Price, Altimeter, ARK Invest, BlackRock, Blackstone, Coatue, D1, Dragoneer, Fidelity, Insight, Sequoia, Temasek, Thrive, UC Investments, Winslow, plus $3B+ from retail via banks</td>
+            <td class="circular"><strong>OpenAI commits $38B to AWS; deepens NVIDIA GPU deployment; Stargate JV with SoftBank</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Google ↔ Anthropic -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">Google ↔ Anthropic</div>
+        <div class="deal-meta">2023–2025 · $3B total equity · GCP partnership + 1M TPU chip supply deal</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Initial strategic investment</td>
+            <td>Apr 2023</td>
+            <td>$300M (10% equity stake)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Google sole investor in this tranche</td>
+            <td class="circular"><strong>Anthropic commits to Google Cloud as primary cloud provider</strong>; GCP credits included</td>
+          </tr>
+          <tr>
+            <td>Strategic commitment expansion</td>
+            <td>Oct 2023</td>
+            <td>$2B ($500M upfront + $1.5B over time)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Google sole investor in this tranche</td>
+            <td class="circular">Continued GCP cloud commitment; deepened partnership terms</td>
+          </tr>
+          <tr>
+            <td>Follow-on investment</td>
+            <td>Jan 2025</td>
+            <td>$1B (additional minority stake)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None in this tranche</td>
+            <td class="circular">Continued GCP relationship; sets up chip supply agreement</td>
+          </tr>
+          <tr>
+            <td>TPU chip supply deal</td>
+            <td>Oct 2025</td>
+            <td>Tens of billions in compute access (up to 1M TPUs)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>Not an equity round — hardware supply agreement</td>
+            <td class="circular"><strong>Anthropic accesses 1GW+ of compute capacity via Google TPUs in 2026</strong>; Google becomes primary chip supplier alongside AWS</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Amazon ↔ Anthropic -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">Amazon ↔ Anthropic</div>
+        <div class="deal-meta">2023–2024 · $8B total equity · AWS primary cloud + Trainium chip co-development</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Initial strategic investment</td>
+            <td>Sep 2023</td>
+            <td>$1.25B (initial tranche of $4B commitment)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Amazon sole investor</td>
+            <td class="circular"><strong>Anthropic names AWS primary cloud provider</strong>; Claude models available via Amazon Bedrock</td>
+          </tr>
+          <tr>
+            <td>Commitment fulfilled</td>
+            <td>Mar 2024</td>
+            <td>$2.75B (remainder of initial $4B tranche)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Amazon sole investor</td>
+            <td class="circular">Anthropic commits to use AWS Trainium and Inferentia chips for training and deployment; <strong>co-develops future Trainium chip generations with Amazon Annapurna Labs</strong></td>
+          </tr>
+          <tr>
+            <td>Partnership expansion</td>
+            <td>Nov 2024</td>
+            <td>$4B additional (brings total to $8B)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Amazon retains minority stake; no board seat</td>
+            <td class="circular"><strong>AWS named Anthropic's primary training partner</strong>; early access for AWS customers to fine-tune Claude models</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Microsoft ↔ G42 -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">Microsoft ↔ G42</div>
+        <div class="deal-meta">Apr 2024 · $1.5B · Azure migration + $1B developer fund + board seat</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Strategic investment + partnership</td>
+            <td>Apr 2024</td>
+            <td>$1.5B (minority stake + Brad Smith joins G42 board)</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — Microsoft sole investor</td>
+            <td class="circular"><strong>G42 migrates all AI applications and data infrastructure to Microsoft Azure</strong>; G42 deploys Microsoft's cloud offerings to public sector clients in Middle East, Central Asia and Africa; joint $1B developer fund for AI skills in the region; G42 removes Huawei hardware from its AI infrastructure (per US government requirement baked into deal)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end cloud panel -->
+
+<!-- HARDWARE / PHYSICAL AI PANEL -->
+<div class="panel" id="panel-hardware">
+
+  <!-- Google DeepMind ↔ Apptronik -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">Google DeepMind ↔ Apptronik</div>
+        <div class="deal-meta">Feb 2025 · Series A ($350M+) · Gemini 2.0 integration into Apollo humanoid</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Series A + strategic partnership</td>
+            <td>Feb 2025</td>
+            <td>Undisclosed (part of $350M+ Series A); corporate Google DeepMind check, non-lead</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>B Capital (co-lead), Capital Factory (co-lead), Mercedes-Benz, PEAK6, AT&T Ventures, John Deere, QIA</td>
+            <td class="circular"><strong>Formal strategic partnership for Gemini 2.0 integration into Apollo humanoid robot</strong>; Apollo becomes a real-world deployment and training platform for DeepMind models; partnership announced Dec 2024, investment closed Feb 2025</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hw-note">Hardware anchor: DeepMind gains a physical deployment platform for Gemini Robotics models. Apptronik gains AI intelligence layer. Runs in parallel with a separate Mercedes-Benz bilateral that provides factory testing access at Berlin and Hungary plants.</div>
+    </div>
+  </div>
+
+  <!-- BMW ↔ Figure AI -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">BMW ↔ Figure AI</div>
+        <div class="deal-meta">Jan–Feb 2024 · Commercial agreement + Series B equity · Spartanburg factory deployment</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Commercial deployment agreement</td>
+            <td>Jan 18, 2024</td>
+            <td>N/A — commercial agreement only at this stage</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None (standalone commercial contract)</td>
+            <td class="circular"><strong>Figure deploys humanoid robots at BMW's Spartanburg, SC plant</strong> under a milestone-based approach; BMW gets early access to general-purpose robotic automation in automotive production</td>
+          </tr>
+          <tr>
+            <td>Series B equity investment</td>
+            <td>Feb 2024</td>
+            <td>Undisclosed (part of $675M Series B at $2.6B valuation)</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>Microsoft, NVIDIA, Intel Capital, Bezos Expeditions, others</td>
+            <td class="circular">Continued factory access and deployment partnership; Figure 02 logged 1,250+ runtime hours and contributed to 30,000+ BMW X3 vehicles by Nov 2025; learnings fed into Figure 03 redesign</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hw-note">Hardware anchor: BMW's equity investment is the financial expression of its deployment agreement — the OEM gets preferred access to the hardware platform; Figure gets capital, real-world training data, and a marquee industrial reference customer. Neither party could replicate this through a standard VC relationship.</div>
+    </div>
+  </div>
+
+  <!-- NVIDIA ↔ Enfabrica -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">NVIDIA ↔ Enfabrica</div>
+        <div class="deal-meta">Sep 2023 → Sep 2025 · Investment escalating to ~$900M acquihire</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Series B equity investment</td>
+            <td>Sep 2023</td>
+            <td>Undisclosed (part of $125M Series B)</td>
+            <td><span class="badge b-multi">🔵 Multi-party</span></td>
+            <td>Other strategic and financial VCs in round</td>
+            <td class="circular">Access to Enfabrica's networking chip technology for AI data center interconnect; <strong>Enfabrica's chips designed to address GPU networking bottlenecks in NVIDIA-powered clusters</strong></td>
+          </tr>
+          <tr>
+            <td>Technology license + acquihire</td>
+            <td>Sep 2025</td>
+            <td>~$900M</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>None — NVIDIA sole acquirer</td>
+            <td class="circular"><strong>NVIDIA hires Enfabrica's CEO and staff; licenses its networking chip IP</strong> to integrate into NVIDIA's AI data center stack</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hw-note">Hardware anchor: Illustrates the extreme end of the bilateral hardware investment trajectory — strategic minority investment escalating to full talent and IP absorption. The initial equity was intelligence-gathering on a technology NVIDIA later decided it needed to own outright.</div>
+    </div>
+  </div>
+
+  <!-- Rivian ↔ Mind Robotics -->
+  <div class="deal-block">
+    <div class="deal-header" onclick="toggleDeal(this)">
+      <div>
+        <div class="deal-title">Rivian ↔ Mind Robotics</div>
+        <div class="deal-meta">2025 · $110M seed · Operational data as the strategic anchor (bilateral logic runs in reverse)</div>
+      </div>
+      <span class="toggle-arrow">▶</span>
+    </div>
+    <div class="deal-body">
+      <table class="deal-table">
+        <thead><tr><th>Deal</th><th>Date</th><th>A → B (Investment)</th><th>Type</th><th>Co-investors</th><th>B → A (Return commitment)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Spinout creation + seed funding</td>
+            <td>2025</td>
+            <td>Rivian creates Mind Robotics as industrial AI/robotics spinout; $110M in external seed funding raised alongside</td>
+            <td><span class="badge b-bilateral">🟡 Bilateral</span></td>
+            <td>External seed investors alongside Rivian as founding strategic anchor</td>
+            <td class="circular"><strong>Rivian provides its proprietary operational data to train Mind Robotics' physical AI systems</strong>; Mind Robotics develops AI that enhances Rivian's manufacturing automation capabilities</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hw-note">Hardware anchor: The bilateral logic runs in reverse here — the hardware company (Rivian) is the strategic anchor, not the investor. It is not investing in someone else's hardware; it is creating a new entity and providing its operational data as the core strategic asset. The AI company's value depends entirely on the hardware company's cooperation — making the relationship genuinely bilateral in both directions.</div>
+    </div>
+  </div>
+
+</div><!-- end hardware panel -->
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleDeal(header){
+  const body=header.nextElementSibling;
+  const arrow=header.querySelector('.toggle-arrow');
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  arrow.classList.toggle('open',!isOpen);
+}
+</script>
+</body>
+</html>
